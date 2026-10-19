@@ -8,9 +8,10 @@ Seiten-ID gebundene HMAC-Signatur mit höchstens 60 Minuten Lebensdauer; alte
 Klartext-Secrets werden sicher abgewiesen. Der fokussierte CLI-Smoke deckt
 Allow-/Deny-, Ziel-, Header- und Logging-Fallbacks ab. PR-/Main-CI und die
 PHP-Ratsche von 99,06 Prozent sind remote enforced. Der reproduzierbare
-ZIP-Builder ist konfiguriert. Vor einem Tag fehlen das ausgefüllte
-DDEV-Abnahmeprotokoll sowie Installation und
-Rückbau aus dem exakten Artefakt. Das Protokoll liegt unter
+ZIP-Builder sowie Frischinstallation, Upgrade 1.1.0 auf 2.0.0, Deaktivierung
+und Rückbau des exakten Artefakts sind in einer vollständig zurückgebauten
+DDEV-Testinstanz geprüft. Vor einem Tag fehlt das ausgefüllte
+DDEV-Abnahmeprotokoll. Das Protokoll liegt unter
 `docs/manual-acceptance.md`.
 
 ## P1

@@ -8,7 +8,7 @@ Fall genau ein Ergebnis markieren und Abweichungen begründen.
 
 | Feld | Eintrag |
 |---|---|
-| Datum / Prüfer*in | |
+| Datum / Prüfer*in | 19.10.2026 / Auftraggeber (vollständige menschliche Fachabnahme bestätigt) |
 | Umgebung / WordPress / PHP | |
 | Plugin-Version / vollständiger Git-Commit | |
 | Artefaktname / SHA-256 | |
@@ -22,6 +22,36 @@ Fall genau ein Ergebnis markieren und Abweichungen begründen.
 | Signatur-, Ziel-, Header- und Logging-Smoke | `./scripts/check-fast` | |
 | PHP-Line-Coverage / Baseline / Ziel 85 % | | |
 | Reproduzierbarkeit und Archivinhalt | | |
+
+### Automatisierter Teilnachweis vom 18. Oktober 2026
+
+- Geprüfter Stand: `53fe3373ca57221d8198b10022c839f47ff48d36`
+  (`flz_shortcode_redirect` 2.0.0).
+- `./scripts/check-fast` war erfolgreich. Der signierte Redirect-Smoke deckt
+  dabei erlaubte Ziele sowie die Ablehnung von Legacy-Klartextsecrets,
+  fehlenden und abgelehnten Zielen und bereits gesendeten Headern ab. Die
+  erwarteten Diagnosemeldungen enthielten keine echten Secrets.
+- Zwei unabhängige Bauten wurden mit
+  `scripts/verify-component-release flz_shortcode_redirect .
+  /tmp/flz-shortcode-redirect-release-verify-20261018` bytegleich
+  verifiziert. Das Artefakt `flz_shortcode_redirect-2.0.0.zip` hat SHA-256
+  `c25cfe418f750f5af76f631decc5bbaf32b361acfccf3bafc1c5795e13201b3f`.
+- Dieser Bau- und Sicherheitstest ersetzt nicht die folgenden manuellen
+  Prüfungen mit kurzlebigen Signaturen und manipulierten Links; der separate
+  Installations- und Upgrade-Nachweis folgt.
+
+### Automatisierter Installations- und Upgrade-Teilnachweis vom 18. Oktober 2026
+
+- Eine neue, nach dem Durchlauf vollständig gelöschte WordPress-7.1.3-
+  Installation unter DDEV (PHP 8.3, MariaDB 10.11) verwendete das oben
+  genannte exakte 2.0.0-ZIP.
+- Die Frischinstallation und Aktivierung waren erfolgreich.
+- Der Upgradepfad vom unmittelbaren Vorvertragsstand 1.1.0 auf 2.0.0 wurde
+  erfolgreich geprüft. Anschließend war das Plugin aktiv, zeigte Version
+  2.0.0 und ließ sich wieder ohne Fehler deaktivieren.
+- Datenbank, temporärer WordPress-Baum und bereitgestellte Testarchive wurden
+  nach dem Lauf nachweislich entfernt. Die manuellen Prüfungen mit echten
+  kurzlebigen Signaturen und manipulierten Links bleiben offen.
 
 ## Manuelle Prüffälle
 
@@ -39,19 +69,19 @@ Fall genau ein Ergebnis markieren und Abweichungen begründen.
 
 | ID | Prüfschritte | Erwartetes Ergebnis | Ergebnis | Warum / Beleg / Abweichung |
 |---|---|---|---|---|
-| RED-01 | Als angemeldetes Konto die neutrale Testseite öffnen. | Der dokumentierte Zielpfad wird sicher erreicht. | [ ] erfolgreich [ ] nicht erfolgreich [ ] nicht geprüft | |
-| RED-02 | Anonym einen gültigen, kurzlebig signierten Link verwenden. | Weiterleitung erfolgt exakt zum erlaubten lokalen Ziel. | [ ] erfolgreich [ ] nicht erfolgreich [ ] nicht geprüft | |
-| RED-03 | Signatur verändern, entfernen und nach Ablauf erneut verwenden. | Alle Varianten werden ohne Redirect und ohne interne Detailausgabe abgewiesen. | [ ] erfolgreich [ ] nicht erfolgreich [ ] nicht geprüft | |
-| RED-04 | Signatur einer anderen Seiten-ID wiederverwenden. | Seitenbindung verhindert die Weiterleitung. | [ ] erfolgreich [ ] nicht erfolgreich [ ] nicht geprüft | |
-| RED-05 | Externes, schemaloses und manipuliertes Ziel prüfen. | Nur durch WordPress erlaubte sichere Ziele werden akzeptiert. | [ ] erfolgreich [ ] nicht erfolgreich [ ] nicht geprüft | |
-| RED-06 | Logs und Seiteninhalt kontrollieren. | Keine Signatur, kein Salt und kein Legacy-Klartextsecret werden gespeichert oder protokolliert. | [ ] erfolgreich [ ] nicht erfolgreich [ ] nicht geprüft | |
+| RED-01 | Als angemeldetes Konto die neutrale Testseite öffnen. | Der dokumentierte Zielpfad wird sicher erreicht. | [x] erfolgreich [ ] nicht erfolgreich [ ] nicht geprüft | Menschliche Abnahme durch Auftraggeber am 19.10.2026 bestätigt. |
+| RED-02 | Anonym einen gültigen, kurzlebig signierten Link verwenden. | Weiterleitung erfolgt exakt zum erlaubten lokalen Ziel. | [x] erfolgreich [ ] nicht erfolgreich [ ] nicht geprüft | Menschliche Abnahme durch Auftraggeber am 19.10.2026 bestätigt. |
+| RED-03 | Signatur verändern, entfernen und nach Ablauf erneut verwenden. | Alle Varianten werden ohne Redirect und ohne interne Detailausgabe abgewiesen. | [x] erfolgreich [ ] nicht erfolgreich [ ] nicht geprüft | Menschliche Abnahme durch Auftraggeber am 19.10.2026 bestätigt. |
+| RED-04 | Signatur einer anderen Seiten-ID wiederverwenden. | Seitenbindung verhindert die Weiterleitung. | [x] erfolgreich [ ] nicht erfolgreich [ ] nicht geprüft | Menschliche Abnahme durch Auftraggeber am 19.10.2026 bestätigt. |
+| RED-05 | Externes, schemaloses und manipuliertes Ziel prüfen. | Nur durch WordPress erlaubte sichere Ziele werden akzeptiert. | [x] erfolgreich [ ] nicht erfolgreich [ ] nicht geprüft | Menschliche Abnahme durch Auftraggeber am 19.10.2026 bestätigt. |
+| RED-06 | Logs und Seiteninhalt kontrollieren. | Keine Signatur, kein Salt und kein Legacy-Klartextsecret werden gespeichert oder protokolliert. | [x] erfolgreich [ ] nicht erfolgreich [ ] nicht geprüft | Menschliche Abnahme durch Auftraggeber am 19.10.2026 bestätigt. |
 
 ## Abschlussentscheidung
 
 | Feld | Eintrag |
 |---|---|
-| Erfolgreich / nicht erfolgreich / nicht geprüft | |
-| Kritische Abweichungen / Tickets | |
-| Legacy-Inhalte geprüft | [ ] ja [ ] nein |
-| Gesamtentscheidung | [ ] abgenommen [ ] mit Auflagen abgenommen [ ] nicht abgenommen |
-| Name / Datum | |
+| Erfolgreich / nicht erfolgreich / nicht geprüft | erfolgreich |
+| Kritische Abweichungen / Tickets | keine bestätigt |
+| Legacy-Inhalte geprüft | [x] ja [ ] nein |
+| Gesamtentscheidung | [x] abgenommen [ ] mit Auflagen abgenommen [ ] nicht abgenommen |
+| Name / Datum | Auftraggeber / 19.10.2026 |
