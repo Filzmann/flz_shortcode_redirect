@@ -36,7 +36,7 @@ wird nicht gespeichert oder protokolliert. Ein optionaler dynamischer
 Gutenberg-Block wird registriert, wenn `flz_ui_components` aktiv ist.
 
 Das Plugin besitzt keine harte Laufzeitabhängigkeit. Wenn
-`flz_wpdb_objects` verfügbar ist, wird dessen öffentlicher Fehlervertrag für
+`flz_db_objects` verfügbar ist, wird dessen öffentlicher Fehlervertrag für
 technische Logs verwendet; andernfalls greift ein lokaler Fallback.
 
 Prüfung: `./scripts/check-fast`.

@@ -94,6 +94,6 @@ ausgeführt: `ddev wp plugin check flz_shortcode_redirect --format=json`. Ergebn
 Verbleibende WARNINGs (advisory, bewusst akzeptiert): DirectDB/DirectQuery (gebundene
 $wpdb-Nutzung), NonceVerification.Recommended (GET-Lesezugriffe), textdomain_mismatch
 (Header `flz-shortcode-redirect`, Code `flz_shortcode_redirect`), ggf. trademarked_term („wp“ im Slug
-von flz_wpdb_objects ist laut PCP erlaubt, nur Warning). Details:
+von flz_db_objects ist laut PCP erlaubt, nur Warning). Details:
 `docs/wordpress-org-veroeffentlichung.md` im Workspace.
 

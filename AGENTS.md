@@ -8,7 +8,7 @@ produktive Konfiguration bleiben außerhalb des Scopes.
 Das Plugin kapselt nur den kontrollierten Redirect-Vertrag. Ziele,
 Requestwerte und erlaubte Protokolle/Hosts werden serverseitig validiert.
 Secrets dürfen nicht in Logs erscheinen. Optionales Logging über
-`flz_wpdb_objects` wird ausschließlich per öffentlichem Klassenvertrag und mit
+`flz_db_objects` wird ausschließlich per öffentlichem Klassenvertrag und mit
 datensparsamem lokalen Fallback verwendet; es ist keine harte Abhängigkeit.
 
 Jede Verhaltensänderung braucht zuerst einen fokussierten Test für angemeldete

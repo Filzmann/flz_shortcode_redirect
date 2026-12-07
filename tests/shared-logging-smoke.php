@@ -1,7 +1,7 @@
 <?php
 
-namespace flz_wpdb_objects {
-	final class FlzWpdbObjectsException {
+namespace flz_db_objects {
+	final class FlzDbObjectsException {
 		public static function log_error( \Throwable $error, string $component, string $operation ): void {
 			$GLOBALS['flz_redirect_shared_log'] = array( $error, $component, $operation );
 		}

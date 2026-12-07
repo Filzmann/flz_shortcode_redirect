@@ -100,8 +100,8 @@ function flz_shortcode_redirect_target_is_allowed( string $redirect_url ): bool 
 function flz_shortcode_redirect_log( string $message ): void {
 	$error = new RuntimeException( $message );
 
-	if ( class_exists( 'flz_wpdb_objects\\FlzWpdbObjectsException' ) ) {
-		flz_wpdb_objects\FlzWpdbObjectsException::log_error(
+	if ( class_exists( 'flz_db_objects\\FlzDbObjectsException' ) ) {
+		flz_db_objects\FlzDbObjectsException::log_error(
 			$error,
 			'flz_shortcode_redirect',
 			'Ausführen des Redirect-Shortcodes'
