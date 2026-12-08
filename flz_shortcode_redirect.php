@@ -142,11 +142,11 @@ function flz_shortcode_redirect( $atts ): string {
 	$redirect_url = esc_url_raw( (string) $atts['redirect'] );
 	if ( $redirect_url === '' ) {
 		flz_shortcode_redirect_log( 'Weiterleitung abgebrochen: Im Shortcode fehlt eine gültige Ziel-URL.' );
-		return '<p>' . esc_html__( 'Die Weiterleitung ist nicht konfiguriert.', 'flz_shortcode_redirect' ) . '</p>';
+		return '<p>' . esc_html__( 'Die Weiterleitung ist nicht konfiguriert.', 'flz-shortcode-redirect' ) . '</p>';
 	}
 	if ( ! flz_shortcode_redirect_target_is_allowed( $redirect_url ) ) {
 		flz_shortcode_redirect_log( 'Weiterleitung abgebrochen: WordPress hat Zielprotokoll oder Zielhost nicht erlaubt.' );
-		return '<p>' . esc_html__( 'Die Weiterleitung konnte nicht ausgeführt werden.', 'flz_shortcode_redirect' ) . '</p>';
+		return '<p>' . esc_html__( 'Die Weiterleitung konnte nicht ausgeführt werden.', 'flz-shortcode-redirect' ) . '</p>';
 	}
 
 	if ( headers_sent( $source_file, $source_line ) ) {
@@ -155,13 +155,13 @@ function flz_shortcode_redirect( $atts ): string {
 			. (string) $source_file . ':' . (string) $source_line . ' gesendet.'
 		);
 		return '<p><a href="' . esc_url( $redirect_url ) . '">'
-			. esc_html__( 'Zur Zielseite', 'flz_shortcode_redirect' )
+			. esc_html__( 'Zur Zielseite', 'flz-shortcode-redirect' )
 			. '</a></p>';
 	}
 
 	if ( ! wp_safe_redirect( $redirect_url ) ) {
 		flz_shortcode_redirect_log( 'wp_safe_redirect() hat die Ziel-URL abgelehnt.' );
-		return '<p>' . esc_html__( 'Die Weiterleitung konnte nicht ausgeführt werden.', 'flz_shortcode_redirect' ) . '</p>';
+		return '<p>' . esc_html__( 'Die Weiterleitung konnte nicht ausgeführt werden.', 'flz-shortcode-redirect' ) . '</p>';
 	}
 	exit;
 }
@@ -178,8 +178,8 @@ function flz_shortcode_redirect_register_block(): void {
 		array(
 			'name' => 'flz/shortcode-redirect',
 			'shortcode' => 'redirect',
-			'title' => __( 'FLZ geschützte Seite', 'flz_shortcode_redirect' ),
-			'description' => __( 'Leitet Gäste ohne gültigen, kurzlebigen Zugangslink weiter.', 'flz_shortcode_redirect' ),
+			'title' => __( 'FLZ geschützte Seite', 'flz-shortcode-redirect' ),
+			'description' => __( 'Leitet Gäste ohne gültigen, kurzlebigen Zugangslink weiter.', 'flz-shortcode-redirect' ),
 			'attributes' => array(
 				'redirect' => array(
 					'type' => 'string',
@@ -188,8 +188,8 @@ function flz_shortcode_redirect_register_block(): void {
 			),
 			'fields' => array(
 				'redirect' => array(
-					'label' => __( 'Weiterleitungsziel', 'flz_shortcode_redirect' ),
-					'description' => __( 'Interne oder von WordPress erlaubte Ziel-URL.', 'flz_shortcode_redirect' ),
+					'label' => __( 'Weiterleitungsziel', 'flz-shortcode-redirect' ),
+					'description' => __( 'Interne oder von WordPress erlaubte Ziel-URL.', 'flz-shortcode-redirect' ),
 				),
 			),
 		)
