@@ -31,7 +31,7 @@ DDEV-Abnahmeprotokoll. Das Protokoll liegt unter
 ## P2
 
 1. **Erledigt:** Redaktionellen Gutenberg-Block über
-   `flz_ui_register_shortcode_block()` anbieten, sofern der Shortcode weiterhin
+   `flzlib_ui_register_shortcode_block()` anbieten, sofern der Shortcode weiterhin
    redaktionell verwendet wird; Abhängigkeit defensiv behandeln.
 2. **Erledigt:** Plugin-Header um Textdomain und unterstützte Versionen ergänzen; alle Texte
    konsistent über die komponenteneigene Domain übersetzen.

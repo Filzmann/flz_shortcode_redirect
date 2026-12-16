@@ -100,8 +100,8 @@ function flz_shortcode_redirect_target_is_allowed( string $redirect_url ): bool 
 function flz_shortcode_redirect_log( string $message ): void {
 	$error = new RuntimeException( $message );
 
-	if ( class_exists( 'flz_db_objects\\FlzDbObjectsException' ) ) {
-		flz_db_objects\FlzDbObjectsException::log_error(
+	if ( class_exists( 'flzlib_db_objects\\FlzlibDbObjectsException' ) ) {
+		flzlib_db_objects\FlzlibDbObjectsException::log_error(
 			$error,
 			'flz_shortcode_redirect',
 			'Ausführen des Redirect-Shortcodes'
@@ -170,11 +170,11 @@ function flz_shortcode_redirect( $atts ): string {
  * Bietet den vorhandenen Shortcode optional als redaktionellen Block an.
  */
 function flz_shortcode_redirect_register_block(): void {
-	if ( ! function_exists( 'flz_ui_register_shortcode_block' ) ) {
+	if ( ! function_exists( 'flzlib_ui_register_shortcode_block' ) ) {
 		return;
 	}
 
-	flz_ui_register_shortcode_block(
+	flzlib_ui_register_shortcode_block(
 		array(
 			'name' => 'flz/shortcode-redirect',
 			'shortcode' => 'redirect',

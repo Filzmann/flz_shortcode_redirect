@@ -13,7 +13,7 @@ function add_action(): void {}
 function __( string $text ): string {
 	return $text;
 }
-function flz_ui_register_shortcode_block( array $config ): void {
+function flzlib_ui_register_shortcode_block( array $config ): void {
 	$GLOBALS['flz_redirect_blocks'][] = $config;
 }
 
