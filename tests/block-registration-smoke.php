@@ -19,7 +19,7 @@ function flzlib_ui_register_shortcode_block( array $config ): void {
 
 require dirname( __DIR__ ) . '/flz_shortcode_redirect.php';
 
-flz_shortcode_redirect_register_block();
+flzsr_register_block();
 if ( 1 !== count( $GLOBALS['flz_redirect_blocks'] ) ) {
 	throw new RuntimeException( 'Der Redirect-Shortcode wurde nicht genau einmal als Block registriert.' );
 }
@@ -34,4 +34,4 @@ if ( 'Weiterleitungsziel' !== ( $block['fields']['redirect']['label'] ?? '' ) ) 
 	throw new RuntimeException( 'Das Redirectfeld besitzt kein verständliches Label.' );
 }
 
-echo "OK: flz_shortcode_redirect block registration smoke test\n";
+echo "OK: flzsr block registration smoke test\n";

@@ -6,6 +6,7 @@ Veröffentlichung ergänzt.
 
 ## Unreleased
 
+- Präfix-Rename (wordpress.org-Regel, Präfix >= 4 Zeichen): `flz_shortcode_redirect_*` -> `flzsr_*`, `FLZ_SHORTCODE_REDIRECT_*` -> `FLZSR_*`.
 - Reproduzierbare PR-/Main-CI für PHP 8.1 und 8.5 ergänzt.
 - Formale Lizenz- und Abnahmenachweise in den Delivery-Vertrag aufgenommen.
 - PHP-No-Regression-Ratsche durch zusätzliche Sicherheits-, Logging- und
@@ -20,3 +21,5 @@ Veröffentlichung ergänzt.
   begrenzt.
 - Dauerhafte Klartext-Secrets verworfen und technisches Logging datensparsam
   auf den optionalen Shared-Vertrag umgestellt.
+- Plugin Check: `error_log`-Fallback mit begründeten `phpcs:ignore` versehen
+  (nur aktiv, wenn das Shared-Logging nicht geladen ist).

@@ -22,7 +22,7 @@ namespace {
 
 	require dirname( __DIR__ ) . '/flz_shortcode_redirect.php';
 
-	flz_shortcode_redirect_log( 'synthetischer Testfehler' );
+	flzsr_log( 'synthetischer Testfehler' );
 	$log = $GLOBALS['flz_redirect_shared_log'];
 	if ( ! ( $log[0] ?? null ) instanceof RuntimeException ) {
 		throw new RuntimeException( 'Shared-Logging erhielt keine gekapselte Exception.' );
@@ -30,9 +30,9 @@ namespace {
 	if ( 'synthetischer Testfehler' !== $log[0]->getMessage() ) {
 		throw new RuntimeException( 'Shared-Logging hat die technische Testdiagnose verändert.' );
 	}
-	if ( 'flz_shortcode_redirect' !== ( $log[1] ?? '' ) || 'Ausführen des Redirect-Shortcodes' !== ( $log[2] ?? '' ) ) {
+	if ( 'flzsr' !== ( $log[1] ?? '' ) || 'Ausführen des Redirect-Shortcodes' !== ( $log[2] ?? '' ) ) {
 		throw new RuntimeException( 'Shared-Logging erhielt keinen stabilen Komponentenkontext.' );
 	}
 
-	echo "OK: flz_shortcode_redirect shared logging smoke test\n";
+	echo "OK: flzsr shared logging smoke test\n";
 }

@@ -68,28 +68,28 @@ $assert_invalid_argument = static function ( callable $callback, string $message
 };
 
 $assert_invalid_argument(
-	static fn() => flz_shortcode_redirect_signature( 0, 1 ),
+	static fn() => flzsr_signature( 0, 1 ),
 	'Eine Signatur ohne gültige Seiten-ID wurde erzeugt.'
 );
 $assert_invalid_argument(
-	static fn() => flz_shortcode_redirect_create_signed_url( '', 42 ),
+	static fn() => flzsr_create_signed_url( '', 42 ),
 	'Ein Zugangslink ohne URL wurde erzeugt.'
 );
 $assert_invalid_argument(
-	static fn() => flz_shortcode_redirect_create_signed_url( '/intern', 0 ),
+	static fn() => flzsr_create_signed_url( '/intern', 0 ),
 	'Ein Zugangslink ohne gültige Seiten-ID wurde erzeugt.'
 );
 $assert_invalid_argument(
-	static fn() => flz_shortcode_redirect_create_signed_url( '/intern', 42, 0 ),
+	static fn() => flzsr_create_signed_url( '/intern', 42, 0 ),
 	'Ein Zugangslink ohne positive Gültigkeit wurde erzeugt.'
 );
 $assert_invalid_argument(
-	static fn() => flz_shortcode_redirect_create_signed_url( '/intern', 42, FLZ_SHORTCODE_REDIRECT_MAX_TTL + 1 ),
+	static fn() => flzsr_create_signed_url( '/intern', 42, FLZSR_MAX_TTL + 1 ),
 	'Ein Zugangslink oberhalb der maximalen Gültigkeit wurde erzeugt.'
 );
 
 $GLOBALS['flz_redirect_logged_in'] = true;
-if ( '' !== flz_shortcode_redirect( array( 'redirect' => '/intern' ) ) ) {
+if ( '' !== flzsr( array( 'redirect' => '/intern' ) ) ) {
 	throw new RuntimeException( 'Angemeldete Personen wurden nicht freigeschaltet.' );
 }
 
@@ -98,9 +98,9 @@ $now = time();
 $expires = $now + 300;
 $_GET = array(
 	'flz_redirect_expires' => (string) $expires,
-	'flz_redirect_signature' => flz_shortcode_redirect_signature( 42, $expires ),
+	'flz_redirect_signature' => flzsr_signature( 42, $expires ),
 );
-if ( '' !== flz_shortcode_redirect( array( 'redirect' => '/intern' ) ) ) {
+if ( '' !== flzsr( array( 'redirect' => '/intern' ) ) ) {
 	throw new RuntimeException( 'Eine gültige kurzlebige Signatur wurde abgelehnt.' );
 }
 
@@ -117,51 +117,51 @@ foreach (
 		),
 		array(
 			'flz_redirect_expires' => (string) ( $now - 1 ),
-			'flz_redirect_signature' => flz_shortcode_redirect_signature( 42, $now - 1 ),
+			'flz_redirect_signature' => flzsr_signature( 42, $now - 1 ),
 		),
 		array(
-			'flz_redirect_expires' => (string) ( $now + FLZ_SHORTCODE_REDIRECT_MAX_TTL + 1 ),
-			'flz_redirect_signature' => flz_shortcode_redirect_signature( 42, $now + FLZ_SHORTCODE_REDIRECT_MAX_TTL + 1 ),
+			'flz_redirect_expires' => (string) ( $now + FLZSR_MAX_TTL + 1 ),
+			'flz_redirect_signature' => flzsr_signature( 42, $now + FLZSR_MAX_TTL + 1 ),
 		),
 	) as $invalid_query
 ) {
 	$_GET = $invalid_query;
-	if ( flz_shortcode_redirect_request_is_authorized( 42, $now ) ) {
+	if ( flzsr_request_is_authorized( 42, $now ) ) {
 		throw new RuntimeException( 'Eine fehlende, falsche oder abgelaufene Signatur wurde akzeptiert.' );
 	}
 }
-if ( flz_shortcode_redirect_request_is_authorized( 0, $now ) ) {
+if ( flzsr_request_is_authorized( 0, $now ) ) {
 	throw new RuntimeException( 'Eine Signatur wurde ohne gültige Seiten-ID akzeptiert.' );
 }
 
-if ( ! flz_shortcode_redirect_target_is_allowed( '/intern' ) ) {
+if ( ! flzsr_target_is_allowed( '/intern' ) ) {
 	throw new RuntimeException( 'Ein internes Redirectziel wurde abgelehnt.' );
 }
-if ( flz_shortcode_redirect_target_is_allowed( 'https://attacker.example/phishing' ) ) {
+if ( flzsr_target_is_allowed( 'https://attacker.example/phishing' ) ) {
 	throw new RuntimeException( 'Ein nicht erlaubter externer Host wurde akzeptiert.' );
 }
 
-$url = flz_shortcode_redirect_create_signed_url( 'https://example.test/geschuetzt', 42, 300, $now );
+$url = flzsr_create_signed_url( 'https://example.test/geschuetzt', 42, 300, $now );
 if ( ! str_contains( $url, 'flz_redirect_expires=' ) || ! str_contains( $url, 'flz_redirect_signature=' ) ) {
 	throw new RuntimeException( 'Der Signatur-Helper erzeugt keinen vollständigen Zugangslink.' );
 }
 
 $_GET = array();
-$missing_target = flz_shortcode_redirect( array( 'secret' => 'legacy-test', 'redirect' => '' ) );
+$missing_target = flzsr( array( 'secret' => 'legacy-test', 'redirect' => '' ) );
 if ( ! str_contains( $missing_target, 'nicht konfiguriert' ) ) {
 	throw new RuntimeException( 'Ein fehlendes Redirectziel wird nicht verständlich abgewiesen.' );
 }
 
 $_GET = array();
-$forbidden_target = flz_shortcode_redirect( array( 'redirect' => 'https://attacker.example/phishing' ) );
+$forbidden_target = flzsr( array( 'redirect' => 'https://attacker.example/phishing' ) );
 if ( ! str_contains( $forbidden_target, 'konnte nicht ausgeführt werden' ) ) {
 	throw new RuntimeException( 'Ein verbotenes Redirectziel wird nicht sicher abgewiesen.' );
 }
 
-flz_shortcode_redirect_register_block();
+flzsr_register_block();
 
 $_GET = array();
-$redirect_denied = flz_shortcode_redirect( array( 'redirect' => '/intern' ) );
+$redirect_denied = flzsr( array( 'redirect' => '/intern' ) );
 if ( ! str_contains( $redirect_denied, 'konnte nicht ausgeführt werden' ) ) {
 	throw new RuntimeException( 'Eine Ablehnung durch wp_safe_redirect() wird nicht sicher behandelt.' );
 }
@@ -171,8 +171,8 @@ while ( ob_get_level() > 0 ) {
 	ob_end_flush();
 }
 echo "headers-sent-test\n";
-$fallback = flz_shortcode_redirect( array( 'redirect' => '/intern' ) );
+$fallback = flzsr( array( 'redirect' => '/intern' ) );
 if ( ! str_contains( $fallback, 'href="/intern"' ) ) {
 	throw new RuntimeException( 'Bei bereits gesendeten Headern fehlt der sichere Fallback-Link.' );
 }
-echo "OK: flz_shortcode_redirect signed redirect smoke test\n";
+echo "OK: flzsr signed redirect smoke test\n";
