@@ -1,0 +1,3 @@
+id	kategorie	zielgruppe	datei	beschreibung	synthetische_daten
+weiterleitung	hauptansicht	nutzer	screenshots/weiterleitung.png	Weiterleitungs-Hinweis nach dem Redirect mit synthetischen Demo-Daten	ja
+editor	bedienung	admin	screenshots/editor.png	Shortcode-Konfiguration im Beitrags-Editor mit synthetischen Demo-Daten	ja
