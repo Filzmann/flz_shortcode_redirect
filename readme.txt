@@ -19,6 +19,10 @@ FLZ Shortcode Redirect issues signed, expiring redirect links via shortcode. Use
 1. Install and activate the plugin.
 2. Configure redirect targets and validity in the admin.
 
+== Screenshots ==
+
+1. Signed redirect link on the public page (screenshot-1.png)
+
 == Changelog ==
 
 = 2.0.0 =

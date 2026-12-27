@@ -19,6 +19,10 @@ FLZ Shortcode Redirect stellt signierte, ablaufende Redirect-Links per Shortcode
 1. Plugin installieren und aktivieren.
 2. Redirect-Ziele und Gültigkeit im Admin konfigurieren.
 
+== Screenshots ==
+
+1. 1. Signierter Redirect-Link auf der öffentlichen Seite (screenshot-1.png)
+
 == Changelog ==
 
 = 2.0.0 =
