@@ -22,6 +22,7 @@ Fall genau ein Ergebnis markieren und Abweichungen begründen.
 | Signatur-, Ziel-, Header- und Logging-Smoke | `./scripts/check-fast` | |
 | PHP-Line-Coverage / Baseline / Ziel 85 % | | |
 | Reproduzierbarkeit und Archivinhalt | | |
+| Acceptance-Prüffälle (alle Fälle, automatisiert via DDEV) | `bash scripts/check-acceptance --only flz_shortcode_redirect` aus dem Workspace tagore-plugins (DDEV: ../tagore-local) | alle Fälle bestanden; vollständige Falliste in `docs/acceptance-cases.md` |
 
 ### Automatisierter Teilnachweis vom 18. Oktober 2026
 
